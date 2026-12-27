@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>render</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; }
+  .flow p { margin: 0; }
+  .flow p.blank { visibility: hidden; }
+  .flow .title { font-size: 1.3em; }
+  .flow .author { margin-right: 1em; }
+  .flow rt { font-size: 0.5em; }
+  .flow .tcy { text-combine-upright: all; }
+  body.ink .flow { color: var(--ink) !important; }
+</style>
+<script src="aozora.js"></script><script src="orb.js"></script><script src="layout.js"></script>
+</head><body>
+<div id="stage"></div>
+<script>
+  let cfg, flows, pages;
+  const stage = document.getElementById("stage");
+  globalThis.renderLoad = async (text, c) => {
+    cfg = c;
+    document.body.style.background = cfg.bg;
+    document.documentElement.style.setProperty("--ink", cfg.orbColor);
+    const doc = Aozora.parse(text, cfg);
+    flows = Layout.build(stage, doc.chunks, cfg);
+    await document.fonts.ready;
+    pages = Layout.indexPages(Layout.paginate(stage, flows, cfg));
+    return pages.length;
+  };
+  globalThis.renderPage = (i, mode) => {
+    document.body.classList.toggle("ink", mode === "ink");
+    const info = Layout.show(stage, flows, pages[i], cfg);
+    return mode ? true : info;
+  };
+</script>
+</body></html>

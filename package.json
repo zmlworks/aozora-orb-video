@@ -1,0 +1,11 @@
+{
+  "name": "aozora-orb-video",
+  "version": "1.0.0",
+  "description": "青空文庫の小説を縦書きにし、行の半分マスクの玉モードで読む動画（MP4）を書き出す手元のツール",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/all.test.mjs"
+  }
+}
